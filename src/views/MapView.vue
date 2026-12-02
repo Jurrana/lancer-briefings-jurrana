@@ -2,35 +2,33 @@
 	<div id="eventsView" :class="{ animate: animateView }" :style="{ 'animation-delay': animationDelay }" class="content-container">
 		<section id="events" :class="{ animate: animate }" class="section-container">
 			<div class="section-header clipped-medium-backward">
-				<img src="/icons/npc.svg" />
-				<h1>PERSONS OF INTEREST</h1>
+				<img src="/icons/map-search-outline.svg" />
+				<h1>MAPS LIST</h1>
 			</div>
 			<div class="section-content-container">
 				<div class="events-list-container">
-					<Event
-						v-for="item in events"
+					<Maps
+						v-for="item in maps"
 						:key="item.title"
 						:event="item"
 						:animate="animate"
-						@select-event="selectEvent(item)" />
+						@select-map="selectMap(item)" />
 				</div>
 			</div>
 		</section>
-		<section id="events-logs" :class="{ animate: animate }" class="section-container">
+		<section id="event-viewer" :class="{ animate: animate }" class="section-container">
 			<div style="height: 52px; overflow: hidden">
 				<div class="section-header clipped-medium-backward-events-logs">
 					<img src="/icons/license.svg" />
-					<h1>PERSONNEL FILE</h1>
+					<h1>MAP</h1>
 				</div>
 				<div class="rhombus-back">&nbsp;</div>
 			</div>
 			<div class="section-content-container extra-margins">
-				<div class="event" v-if="selectedEvent.title">
+				<div class="event" v-if="selectedMap.title">
 					<div class="name">
-						<h1>{{ selectedEvent.location }} // {{ selectedEvent.time }}</h1>
-						<h2>{{ selectedEvent.title }}</h2>
+						{{ selectedMap }}
 					</div>
-					<vue-markdown-it :source="selectedEvent.content" class="markdown" />
 				</div>
 			</div>
 		</section>
@@ -39,33 +37,33 @@
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
-import Event from "@/components/Event.vue";
+import Maps from "@/components/Maps.vue";
 
 export default {
 	components: {
 		VueMarkdownIt,
-		Event,
+		Maps,
 	},
 	props: {
 		animate: {
 			type: Boolean,
 			required: true,
 		},
-		events: {
+		maps: {
 			type: Array,
 			required: true,
 		},
 	},
 	data() {
 		return {
-			selectedEvent:{
+			selectedMap:{
 				type: Object,
 			}
 		};
 	},
 	methods: {
-		selectEvent(event) {
-			this.selectedEvent = event;
+		selectMap(map) {
+			this.selectedMap = map;
 		}
 	}
 };

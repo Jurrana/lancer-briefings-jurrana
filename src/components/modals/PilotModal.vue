@@ -62,7 +62,7 @@
                 <div v-html="checkBurden()"/>
                 <div class="chip-container" v-for="burden in pilot.burdens" :key="burden.id">
                   <span class="chip"
-                    v-html="getBurden(burden)" />
+                    v-html="getBurden(burden.id)" />
                 </div>
 	            <br>
 			</div>					
@@ -129,16 +129,7 @@ export default {
 	      return `${this.pilot.portrait}`
       else
 	      return `${this.pilot.cloud_portrait}`
-    },
-    /* mechPortrait() {
-      /*return `/mechs/${this.pilot.callsign}.webp`
-      if (this.mech.portrait)
-        return `${this.mech.portrait}`
-      else if (this.mech.cloud_portrait)
-        return `${this.mech.cloud_portrait}`
-      else
-        return `https://d2c79xe1p61csc.cloudfront.net/frames/${this.mech.frame}.png`
-    }, */
+    }
 	},
   	created() {
     	this.getBond();
@@ -181,14 +172,15 @@ export default {
 				return `BURDENS:<br>`;
 			}				
 		},
-		getBurden(id, name){
-      		
-			let burden = this.burdens.find((x) => x.id == id);
-     		let response = burden.name
+		getBurden(id, title, description, progress, segments){
+      		/*
+			let burden = pilot.burdens.find((x) => x.id == x.id);
 			
-			/*
-			let response = "<strong>" + this.burdens.title + "</strong>" +"</br>" + this.burdens.description + "</p>Progress: " + this.burden.progress + "/" + this.burden.segments
+     		let response = burden.name
 			*/
+			
+			let response = "<strong>" + this.burden.title + "</strong>" +"</br>" + this.burden.description + "</p>Progress: " + this.burden.progress + "/" + this.burden.segments
+			
 
     		return response;			
 		},
