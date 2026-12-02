@@ -86,7 +86,7 @@
             </div>
             <div style="width:100%">
               BIOMETRIC RECORD VALID [[{{ randomNumber(14, 22) }}PB]]<br />
-              OHM C//{{ timeStamp(pilot.save.lastModified) }}
+              OHM C//{{ toISOString(pilot.save.lastModified) }}
             </div>
           </div>
         </div>
@@ -148,9 +148,10 @@ import owsData from '@massif/ows-data'
 import sotwData from '@massif/sotw-data'
 import ssmrData from '@massif/ssmr-data'
 
-import wallflowerData from '@/assets/LCPs/wallflower-data-2.0.5'
-/*import vircycloneData from 'lancer-vircyclone-data'
+/*import wallflowerData from '@/assets/LCPs/wallflower-data-2.0.5'
 /*import vircycloneData from '@/assets/LCPs/vir-cyclone-custom-stuff'
+/*import vircycloneData from 'lancer-vircyclone-data'
+
 /*Append the datasets within computed if your LCP has new items.
 EX:
 pilotGear() {
@@ -191,9 +192,9 @@ export default {
   computed: {
     pilotPortrait() {
       if (this.pilot.portrait)      
-	      return `${this.pilot.portrait}`
+	      return `${this.pilot.img.portrait}`
       else
-	      return `${this.pilot.cloud_portrait}`
+	      return `${this.pilot.img.cloud_portrait}`
     },
     pilotGear() {
       return [...lancerData.pilot_gear, ...dustgraveData.pilot_gear, ...sotwData.pilot_gear, ...ssmrData.pilot_gear]

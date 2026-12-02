@@ -9,7 +9,7 @@
 				<div class="events-list-container">
 					<Maps
 						v-for="item in maps"
-						:key="item.title"
+						:key="item.name"
 						:event="item"
 						:animate="animate"
 						@select-map="selectMap(item)" />
@@ -25,7 +25,7 @@
 				<div class="rhombus-back">&nbsp;</div>
 			</div>
 			<div class="section-content-container extra-margins">
-				<div class="event" v-if="selectedMap.title">
+				<div class="event" v-if="selectedMap.name">
 					<div class="name">
 						{{ selectedMap }}
 					</div>

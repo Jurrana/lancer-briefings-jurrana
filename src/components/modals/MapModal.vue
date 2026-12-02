@@ -11,6 +11,7 @@
 				<h1>{{ map.name }}</h1>
 			</div>
 			<img :src="map.path"/>
+			<vue-markdown-it :source="map.content" class="markdown" />
 		</div>
 	</div>
 </template>

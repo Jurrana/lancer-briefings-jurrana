@@ -91,7 +91,7 @@ import ProgressBar from '@/components/ProgressBar.vue';
 import Burden from '@/components/Burden.vue';
 import Clock from "@/components/Clock.vue";
 
-import ktbData from 'lancer-ktb-data'
+import ktbData from '@massif/ktb-data'
 import sotwData from '@massif/sotw-data'
 
 
