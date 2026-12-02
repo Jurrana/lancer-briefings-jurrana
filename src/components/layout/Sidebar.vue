@@ -21,6 +21,14 @@
 					<img src="/icons/events.svg" />
 					<span>Logs</span>
 				</router-link>
+				<router-link class="clipped-bottom-right" to="/pois">
+					<img src="/icons/npc.svg" />
+					<span>POIs</span>
+				</router-link>
+				<router-link class="clipped-bottom-right" to="/map">
+					<img src="/icons/map-outline.svg" />
+					<span>MAP</span>
+				</router-link>
 			</o-sidebar>
 		</section>
 	</div>

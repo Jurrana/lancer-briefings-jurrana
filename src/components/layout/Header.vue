@@ -1,7 +1,9 @@
 <template>
 	<header>
 		<div class="title clipped-x-large-forward">
-			<img class="logo" src="/faction-logos/msmc.svg" />
+			<img class="logo"
+				 :src="`${header.headerIcon}`"
+			/>
 			<div class="title-container">
 				<div id="title-first-line" class="title-row">
 					<span id="title-header">{{ header.headerTitle }}</span>

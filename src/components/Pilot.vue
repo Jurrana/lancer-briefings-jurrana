@@ -5,7 +5,7 @@
         <div class="heading h1">{{ pilot.callsign }}</div>
         <div class="heading h2">({{ pilot.name }}) </div>
       </div>
-      <div class="col"><img src="/faction-logos/msmc.svg"></div>
+      <div class="col"><img src="/faction-logos/Ohm.svg"></div>
     </div>
     <div class="body">
       <div class="add-padding"> Union Administrative RM-4 Pilot Identification Protocol (IDENT) Record
@@ -50,12 +50,20 @@
               </div>
             </div>
             <div v-if="pilot.level > 0" class="row flex-container-cols">
-              <div class="col" style="padding-top:5px">
+              <div class="col col-share" style="padding-top:5px">
                 <span>PROCUREMENT LICENSE AUDIT: LEVEL {{ pilot.level }}</span>
                 <br>
                 <div class="chip-container" v-for="license in pilot.licenses" :key="license.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-license"></i>{{
                     getLicense(license.id, license.rank) }}</span>
+                </div>
+              </div>
+              <div class="col col-share" style="padding-top:5px">
+                <span>PILOT BOND AUDIT</span>
+                <br>
+                <div class="chip-container" >
+                  <span class="chip"><i aria-hidden="true" class="v-icon notranslate mdi mdi-cards-playing-outline" style="margin-right: 2px;"></i>{{ 
+                    bond.name }}</span>
                 </div>
               </div>
             </div>
@@ -71,8 +79,8 @@
       </div>
       <div class="flex-container-cols modal-buttons">
         <div class="row biometrics-container">
-          <div class="biometrics flex-container-cols" @click="pilotModal">
-            <div>
+          <div class="biometrics flex-container-cols" @click="pilotModal" style="margin-bottom: 3px;">
+            <div style="margin-top:9px;">
               <i aria-hidden="true" class="v-icon notranslate mdi mdi-fingerprint theme--dark grey--text text--darken-2"
                 style="font-size: 36px; margin-top:36px;"></i>
             </div>
@@ -118,10 +126,6 @@
   margin-top: 9px;
 }
 
-.mdi::before {
-  margin-top: 9px;
-}
-
 .mech-record {
   margin-left: auto;
   text-align: right;
@@ -136,10 +140,13 @@
 import 'external-svg-loader'
 import lancerData from '@massif/lancer-data'
 import ktbData from 'lancer-ktb-data'
+import sotwData from '@massif/sotw-data'
 import nrfawData from 'lancer-nrfaw-data'
 import longrimData from 'lancer-longrim-data'
 
 import wallflowerData from '@/assets/LCPs/wallflower-data-2.0.5'
+/*import vircycloneData from 'lancer-vircyclone-data'
+/*import vircycloneData from '@/assets/LCPs/vir-cyclone-custom-stuff'
 /*Append the datasets within computed if your LCP has new items.
 EX:
 pilotGear() {
@@ -179,19 +186,19 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
-    },
-    mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.pilot.portrait)      
+	      return `${this.pilot.portrait}`
+      else
+	      return `${this.pilot.cloud_portrait}`
     },
     pilotGear() {
-      return [...lancerData.pilot_gear]
+      return [...lancerData.pilot_gear, ...sotwData.pilot_gear]
     },
     mechWeapons() {
       return [...lancerData.weapons, ...ktbData.weapons, ...nrfawData.weapons, ...longrimData.weapons]
     },
     mechSystems() {
-      return [...lancerData.systems, ...ktbData.systems, ...nrfawData.systems, ...longrimData.systems]
+      return [...lancerData.systems, ...ktbData.systems, ...nrfawData.systems, ...longrimData.systems, ...sotwData.systems]
     },
     talents() {
       return [...lancerData.talents, ...ktbData.talents, ...nrfawData.talents, ...longrimData.talents]
@@ -200,10 +207,10 @@ export default {
       return [...lancerData.skills]    
     },
     bonds() {
-      return [...ktbData.bonds]
+      return [...ktbData.bonds, ...sotwData.bonds]
     },
     frames() {
-      return [...lancerData.frames, ...ktbData.frames, ...nrfawData.frames, ...longrimData.frames]
+      return [...lancerData.frames, ...ktbData.frames, ...nrfawData.frames, ...longrimData.frames, ...sotwData.frames]
     },
     mechManufacturerIcon() {
       if (this.activeMech.manufacturer)
@@ -243,11 +250,6 @@ export default {
     this.getBond();
   },
   methods: {
-    getBond() {
-      this.bond = this.bonds.find((obj) => {
-        return obj.id === this.pilot.bondId
-      })
-    },
     getActiveMech() {
       const activeMechID = this.pilot.state.active_mech_id
       const mech = this.pilot.mechs.find((obj) => {
@@ -274,25 +276,6 @@ export default {
       this.activeMech.manufacturer = frame.source
       this.activeMech.mechtype = frame.mechtype.join(' // ')
     },
-    getHistory() {
-      if (this.pilot.history === "") {
-        return `<p> <h2> [ERR: REDACTED] </h2> </p>`
-      }
-
-      let response = "<p>"
-
-      if (this.pilot.text_appearance !== "") {
-        response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
-      }
-
-      if (this.pilot.history !== "") {
-        response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
-      }
-
-      response += "</p>"
-
-      return response;
-    },
     getSkill(skill) {
       let sk = this.skills.find((x) => x.id == skill.id);
       return sk.name + " +" + (skill.rank * 2)
@@ -314,6 +297,11 @@ export default {
         response += "I"
       }
       return response;
+    },
+    getBond() {
+      this.bond = this.bonds.find((obj) => {
+        return obj.id === this.pilot.bondId
+      })
     },
     capitalize(str) {
       return str.split(' ').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');

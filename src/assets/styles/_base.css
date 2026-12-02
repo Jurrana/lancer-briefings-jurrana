@@ -9,7 +9,7 @@
 /*-------------------------------------*/
 :root {
 	/* Primary Colors */
-	--primary-color: #7dbbbb;
+	--primary-color: #7d7ec8; /*#7dbbbb*/
 	--secondary-color: #161c1dcc;
 	--highlight-hover: rgba(255, 255, 255, 0.3);
 	--highlight-active: rgba(255, 255, 255, 0.1);
@@ -190,8 +190,8 @@ header video {
 div .location-info {
 	padding: 10px;
 	margin-left: 20px;
-	display: flex;
-	align-items: flex-end;
+	display: inline flow-root;
+	align-items: flex;
 	justify-content: space-between;
 	flex-direction: column;
 	color: var(--text-location);
@@ -238,7 +238,7 @@ div.location-info {
 }
 
 .location-row #year {
-	width: 75px;
+	width: fit-content; /*75px*/
 	border-left: 1px solid var(--location-separator);
 	padding-right: 0px;
 	height: 100;
@@ -250,7 +250,7 @@ div.location-info {
 
 .location-row #ring {
 	border-left: 1px solid var(--highlight-hover);
-	padding-right: 0px;
+	padding-right: 70px;
 }
 
 .page-wrapper {

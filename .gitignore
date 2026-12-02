@@ -4,3 +4,11 @@ dist
 dist-ssr
 *.local
 .vscode/
+src/assets/pois/000.md
+src/assets/missions/020.md
+src/assets/missions/001.md
+src/assets/pilots/MURPHY_v2.json
+src/assets/pilots/FIRECRACKER_v2.json
+src/assets/pilots/EQUINOX_v2.json
+src/assets/maps/test.png
+src/assets/missions/001.md

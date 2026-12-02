@@ -11,10 +11,12 @@
 	"dependencies": {
 		"@f3ve/vue-markdown-it": "^0.2.2",
 		"@massif/lancer-data": "^3.1.7",
+		"@massif/sotw-data": "^1.0.2",
 		"@oruga-ui/oruga-next": "^0.5.5",
 		"chart.js": "^3.9.1",
 		"external-svg-loader": "^1.6.1",
 		"lancer-ktb-data": "^1.1.0",
+		"lancer-vircyclone-data": "^1.0.6",
 		"lancer-longrim-data": "^1.0.11",
 		"lancer-nrfaw-data": "^1.0.8",
 		"remove-markdown": "^0.5.0",
@@ -29,11 +31,15 @@
 		"@types/node": "^18.7.14",
 		"@vitejs/plugin-vue": "^5.2.4",
 		"prettier": "2.7.1",
-		"vite": "^6.3.5",
+		"vite": "^6.4.6",
 		"vite-plugin-compression": "^0.5.1",
 		"vite-plugin-vue-devtools": "^7.7.6"
 	},
 	"optionalDependencies": {
 		"esbuild-linux-64": "^0.15.5"
+	},
+	"allowScripts": {
+		"esbuild@0.25.5": true,
+		"typeit@8.8.7": true
 	}
 }

@@ -97,6 +97,7 @@ export default {
       markdownHtml: true,
       activeLoadout: {},
       mainMounts: [],
+      auxMounts: [],
       flexMounts: [],
       heavyMounts: [],
       mechSystems: [],
@@ -116,10 +117,18 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.pilot.portrait)      
+	      return `${this.pilot.portrait}`
+      else
+	      return `${this.pilot.cloud_portrait}`
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.mech.portrait)
+        return `${this.mech.portrait}`
+      else if (this.mech.cloud_portrait)
+        return `${this.mech.cloud_portrait}`
+      else
+        return `https://d2c79xe1p61csc.cloudfront.net/frames/${this.mech.frame}.png`
     },
   },
   methods: {
@@ -131,7 +140,7 @@ export default {
       let resolveMountSlots = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.weaponsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "";
+        item.flavorName = mountObj?.name || "ERR: DATA NOT FOUND";
 
         switch (type) {
           case 'Main':
@@ -142,9 +151,9 @@ export default {
             if (item.id == "") break;
             this.flexMounts = [...this.flexMounts, item];
             break;
-          // case "Auxiliary":
-          //   this.mainMounts = [...this.mainMounts, item];
-          //   break;
+          case "Auxiliary":
+             this.auxMounts = [...this.auxMounts, item];
+             break;
           case 'Heavy':
             if (item.id == "") break;
             this.heavyMounts = [...this.heavyMounts, item];

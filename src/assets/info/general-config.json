@@ -1,19 +1,20 @@
 {
-  "initialSlug": "001",
+  "initialSlug": "020",
   "planetPath": "/planet.webm",
   "animate": true,
-  "defaultTitle": "MSMC |",
-  "icon": "/faction-logos/msmc.svg",
+  "defaultTitle": "OHM |",
+  "icon": "/faction-logos/Ohm.svg", 
   "header": {
-    "planet": "Heiligtum-6 'Deep Blue'",
-    "year": "5017u",
-    "system": "Heiligtum",
-    "gate": "Rào Cỏ",
-    "ring": "Annamite",
-    "headerTitle": "Mirrorsmoke",
-    "headerSubtitle": "Mercenary Company",
-    "subheaderTitle": "Contract Work",
-    "subheaderSubtitle": "Sierra-Whiskey-Alpha-Golf"
+    "planet": "Vir",
+    "year": "3326v / 5017u",
+    "system": "Adastreia",
+    "gate": "None",
+    "ring": "Orion",
+    "headerIcon": "/faction-logos/Ohm.svg",
+    "headerTitle": "Ohm",
+    "headerSubtitle": "Resistance Group",
+    "subheaderTitle": "Strike Team",
+    "subheaderSubtitle": "Epsilon"
   },
   "pilotSpecialInfo": {}
 }
