@@ -41,7 +41,11 @@ export default {
 			});
 
 			if (pilot) {
-				return pilot.cloud_portrait;
+				if (pilot.img.portrait)      
+	      			return pilot.img.portrait;
+      			else
+	      			return pilot.img.cloud_portrait;
+				//return pilot.img.cloud_portrait;
 			}
 		},
 	},

@@ -191,7 +191,7 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      if (this.pilot.portrait)      
+      if (this.pilot.img.portrait)      
 	      return `${this.pilot.img.portrait}`
       else
 	      return `${this.pilot.img.cloud_portrait}`
