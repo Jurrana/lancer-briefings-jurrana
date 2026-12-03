@@ -47,7 +47,7 @@ export default {
 			pilots: [],
 			reserves: [],
 			bonds: [],
-			maps: [],
+			//maps: [],
 		};
 	},
 	created() {
@@ -57,7 +57,7 @@ export default {
 		this.importClocks(import.meta.glob("@/assets/clocks/*.json"));
 		this.importReserves(import.meta.glob("@/assets/reserves/*.json"));
 		this.importPilots(import.meta.glob("@/assets/pilots/*.json"));
-		this.importMaps(import.meta.glob("@/assets/maps/*.md", { query: '?raw', import: 'default' }));
+		//this.importMaps(import.meta.glob("@/assets/maps/*.md", { query: '?raw', import: 'default' }));
 	},
 	mounted() {
 		this.$router.push("/status");
@@ -114,7 +114,7 @@ export default {
 				this.reserves = JSON.parse(JSON.stringify(content)).default;
 			});
 		},
-		async importMaps(files) {
+		/*async importMaps(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());
 			let fileContents = await Promise.all(filePromises);
 			fileContents.forEach(content => {
@@ -123,7 +123,7 @@ export default {
 				map["path"] = content.split("\n")[1];
 				this.maps = [...this.maps, map];
 			});
-		},
+		},*/
 		async importPilots(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());
 			let fileContents = await Promise.all(filePromises);

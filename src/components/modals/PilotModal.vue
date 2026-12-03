@@ -14,7 +14,7 @@
                 <span><h2>BOND</h2></span>
                 <div class="chip-container">
                   <span class="chip"><h3><i aria-hidden="true" class="v-icon notranslate mdi mdi-cards-playing-outline" style="margin-right: 4px;"></i>{{ 
-                    bond.name }}</h3></span>
+                    pilot.bond.data.name }}</h3></span>
 		        	<br>
                 </div>
 			</div>
@@ -23,7 +23,7 @@
                 <br>
                 <div class="chip-container">
                   <span class="chip"><i aria-hidden="true" class="v-icon notranslate mdi mdi-star" style="margin-right: 2px;"></i>{{
-                	pilot.xp }}/8</span>
+                	pilot.bond.xp }}/8</span>
                 </div>
             </div>
             <div class="col col-share">
@@ -31,7 +31,7 @@
                 <br>
                 <div class="chip-container">
                   <span class="chip"><i aria-hidden="true" class="v-icon notranslate mdi mdi-head-flash-outline" style="margin-right: 2px;"></i>{{
-                    pilot.stress }}/8</span>
+                    pilot.bond.stress }}/{{pilot.bond.maxStress}}</span>
                 </div>
 			</div>
             <!--<div class="col col-share">
@@ -60,7 +60,7 @@
 			</div>-->
             <div class="col col-share">
                 <div v-html="checkBurden()"/>
-                <div class="chip-container" v-for="burden in pilot.burdens" :key="burden.id">
+                <div class="chip-container" v-for="burden in pilot.bond.burdens" :key="burden.id">
                   <span class="chip"
                     v-html="getBurden(burden.id)" />
                 </div>
@@ -126,20 +126,20 @@ export default {
     pilotPortrait() {
       /*return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`*/
       if (this.pilot.portrait)      
-	      return `${this.pilot.portrait}`
+	      return `${this.pilot.img.portrait}`
       else
-	      return `${this.pilot.cloud_portrait}`
+	      return `${this.pilot.img.cloud_portrait}`
     }
 	},
   	created() {
-    	this.getBond();
+    	//this.getBond();
   	},
 	methods: {
-    	getBond() {
+    	/*getBond() {
       	this.bond = this.bonds.find((obj) => {
         	return obj.id === this.pilot.bondId
       	})
-    	},		
+    	},	useless after V3 updates and causes crash	*/
 		getHistory(){
 			if (this.pilot.history === "<p><br></p>"){
 				return `<p> <h2> <h2>HISTORY</h2> <br> [ERR: REDACTED] </h2> </p>`
@@ -164,7 +164,7 @@ export default {
 			return response;
 		},
 		checkBurden(){
-			if (this.pilot.burdens.length == 0) {
+			if (this.pilot.bond.burdens.length == 0) {
 				return `BURDENS:<br> [ERR: NO BURDENS]`;
 			}
 
@@ -185,7 +185,7 @@ export default {
     		return response;			
 		},
 		brokenStatus(){
-			if (this.pilot.isBroken === true) {
+			if (this.pilot.bond.isBroken === true) {
 				return "Broken"
 			}
 			else {

@@ -63,7 +63,7 @@
                 <br>
                 <div class="chip-container" >
                   <span class="chip"><i aria-hidden="true" class="v-icon notranslate mdi mdi-cards-playing-outline" style="margin-right: 2px;"></i>{{ 
-                    bond.name }}</span>
+                    pilot.bond.data.name }}</span>
                 </div>
               </div>
             </div>
@@ -86,7 +86,7 @@
             </div>
             <div style="width:100%">
               BIOMETRIC RECORD VALID [[{{ randomNumber(14, 22) }}PB]]<br />
-              OHM C//{{ toISOString(pilot.save.lastModified) }}
+              OHM C//{{ timeStamp(pilot.save.lastModified) }}
             </div>
           </div>
         </div>
@@ -195,6 +195,7 @@ export default {
 	      return `${this.pilot.img.portrait}`
       else
 	      return `${this.pilot.img.cloud_portrait}`
+      //return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
     },
     pilotGear() {
       return [...lancerData.pilot_gear, ...dustgraveData.pilot_gear, ...sotwData.pilot_gear, ...ssmrData.pilot_gear]
@@ -252,9 +253,14 @@ export default {
   },
   created() {
     this.getActiveMech();
-    this.getBond();
+    //this.getBond();
   },
   methods: {
+    /*getBond() {
+      this.bond = this.bonds.find((obj) => {
+        return obj.id === this.pilot.bondId
+      })
+    },   useless after V3 updates and causes crash   */
     getActiveMech() {
       const activeMechID = this.pilot.favorite_mech
       const mech = this.pilot.mechs.find((obj) => {
@@ -302,11 +308,6 @@ export default {
         response += "I"
       }
       return response;
-    },
-    getBond() {
-      this.bond = this.bonds.find((obj) => {
-        return obj.id === this.pilot.bondId
-      })
     },
     capitalize(str) {
       return str.split(' ').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
